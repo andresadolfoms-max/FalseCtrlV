@@ -65,6 +65,7 @@ pub trait InputBackend: Send {
 }
 
 /// Encodes a Unicode scalar value into UTF-16 code units (length 1 for BMP, 2 for surrogate pairs).
+#[cfg(any(target_os = "windows", test))]
 pub fn encode_char_utf16(ch: char) -> ([u16; 2], usize) {
     let mut buf = [0u16; 2];
     let encoded = ch.encode_utf16(&mut buf);

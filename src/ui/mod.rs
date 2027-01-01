@@ -40,7 +40,7 @@ struct StatusBanner {
     text: String,
 }
 
-pub struct FalseCrtlVApp {
+pub struct FalseCtrlVApp {
     config: AppConfig,
     config_path_display: String,
     text_buffer: String,
@@ -66,7 +66,7 @@ pub struct FalseCrtlVApp {
     quit_requested: bool,
 }
 
-impl FalseCrtlVApp {
+impl FalseCtrlVApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         Self::apply_dark_theme(&cc.egui_ctx);
 
@@ -322,10 +322,10 @@ impl FalseCrtlVApp {
         };
         let active = self.typer.is_active();
         let tooltip = match self.typer.state() {
-            TyperState::Idle => format!("FalseCrtlV — En espera ({})", self.config.trigger_hotkey),
+            TyperState::Idle => format!("FalseCtrlV — En espera ({})", self.config.trigger_hotkey),
             TyperState::Countdown { remaining_ms, .. } => {
                 format!(
-                    "FalseCrtlV — Cuenta regresiva ({:.1} s)",
+                    "FalseCtrlV — Cuenta regresiva ({:.1} s)",
                     *remaining_ms as f32 / 1000.0
                 )
             }
@@ -338,9 +338,9 @@ impl FalseCrtlVApp {
                 } else {
                     (typed_chars * 100) / total_chars
                 };
-                format!("FalseCrtlV — Escribiendo ({pct}%)")
+                format!("FalseCtrlV — Escribiendo ({pct}%)")
             }
-            TyperState::Aborted { .. } => "FalseCrtlV — Abortado".to_string(),
+            TyperState::Aborted { .. } => "FalseCtrlV — Abortado".to_string(),
         };
         tray.update_status(&tooltip, active);
     }
@@ -520,7 +520,7 @@ impl FalseCrtlVApp {
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new("FalseCrtlV")
+                        egui::RichText::new("FalseCtrlV")
                             .size(18.0)
                             .strong()
                             .color(egui::Color32::from_rgb(241, 245, 249)),
@@ -1031,7 +1031,7 @@ impl FalseCrtlVApp {
     }
 }
 
-impl eframe::App for FalseCrtlVApp {
+impl eframe::App for FalseCtrlVApp {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.process_background_events(ctx);
     }
@@ -1063,7 +1063,7 @@ impl eframe::App for FalseCrtlVApp {
     }
 }
 
-impl Drop for FalseCrtlVApp {
+impl Drop for FalseCtrlVApp {
     fn drop(&mut self) {
         self.disarm_kill_switch();
         if let (Some(mgr), Some(trigger)) = (&self.hotkey_manager, self.registered_trigger.take()) {

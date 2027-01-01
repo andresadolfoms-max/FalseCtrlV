@@ -154,7 +154,7 @@ impl AppConfig {
 
 pub fn config_file_path() -> Result<PathBuf, ConfigError> {
     let dirs =
-        ProjectDirs::from("io", "falsecrtlv", "FalseCrtlV").ok_or(ConfigError::NoConfigDir)?;
+        ProjectDirs::from("io", "falsectrlv", "FalseCtrlV").ok_or(ConfigError::NoConfigDir)?;
     Ok(dirs.config_dir().join("config.toml"))
 }
 
@@ -544,7 +544,7 @@ mod tests {
     #[test]
     fn save_and_load_toml_roundtrip() {
         let temp_dir =
-            std::env::temp_dir().join(format!("false-crtl-v-config-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("false-ctrl-v-config-test-{}", std::process::id()));
         let path = temp_dir.join("config.toml");
 
         let original = AppConfig {
@@ -572,7 +572,7 @@ mod tests {
     #[test]
     fn corrupted_toml_returns_defaults_and_warning() {
         let temp_dir = std::env::temp_dir().join(format!(
-            "false-crtl-v-bad-config-test-{}",
+            "false-ctrl-v-bad-config-test-{}",
             std::process::id()
         ));
         let path = temp_dir.join("config.toml");

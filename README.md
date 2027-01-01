@@ -1,4 +1,4 @@
-# FalseCrtlV
+# FalseCtrlV
 
 Aplicación de escritorio open-source escrita en **Rust** (`eframe`/`egui`) que simula escritura humana real a partir de un texto cargado manualmente en la propia aplicación. Está pensada para entornos donde `Ctrl+V` está deshabilitado o bloqueado.
 
@@ -50,9 +50,9 @@ cargo build --release
 ## Notas de plataforma y seguridad
 
 ### Windows — UIPI (User Interface Privilege Isolation)
-Por seguridad del sistema operativo, un proceso ejecutado con privilegios estándar **no puede** enviar eventos `SendInput` hacia ventanas ejecutadas como Administrador (por ejemplo, consolas elevadas o ciertas herramientas de sistema). Si eso ocurre, `SendInput` devuelve menos eventos de los esperados y FalseCrtlV lo informa de manera explícita en la interfaz.
+Por seguridad del sistema operativo, un proceso ejecutado con privilegios estándar **no puede** enviar eventos `SendInput` hacia ventanas ejecutadas como Administrador (por ejemplo, consolas elevadas o ciertas herramientas de sistema). Si eso ocurre, `SendInput` devuelve menos eventos de los esperados y FalseCtrlV lo informa de manera explícita en la interfaz.
 
-Si necesitás escribir en una ventana estándar (navegadores, editores, IDEs no elevados), no ejecutes FalseCrtlV como Administrador.
+Si necesitás escribir en una ventana estándar (navegadores, editores, IDEs no elevados), no ejecutes FalseCtrlV como Administrador.
 
 ### Linux — Restricciones de Wayland
 En sesiones **Wayland** (`WAYLAND_DISPLAY` / `XDG_SESSION_TYPE=wayland`), el compositor bloquea por diseño tanto los atajos globales como la inyección de teclado hacia otras aplicaciones nativas:
@@ -62,7 +62,7 @@ En sesiones **Wayland** (`WAYLAND_DISPLAY` / `XDG_SESSION_TYPE=wayland`), el com
 
 ## Uso básico
 
-1. Abrí **FalseCrtlV** y cargá manualmente el texto en el editor de la pestaña **Principal**.
+1. Abrí **FalseCtrlV** y cargá manualmente el texto en el editor de la pestaña **Principal**.
 2. Ajustá WPM, variabilidad, delay inicial (`300–5000 ms`), modo de salto de línea y atajos en **Ajustes** (se guardan automáticamente).
 3. Hacé clic en el campo de texto de la ventana destino.
 4. Presioná el atajo global (por defecto `Ctrl+Alt+V`) y soltá las teclas durante la cuenta regresiva.

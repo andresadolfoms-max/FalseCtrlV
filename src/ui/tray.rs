@@ -123,7 +123,7 @@ impl AppTray {
         let icon = Icon::from_rgba(rgba, ICON_SIZE, ICON_SIZE)
             .map_err(|e| format!("No se pudo crear el ícono de bandeja: {e}"))?;
 
-        let tooltip = "FalseCrtlV — En espera".to_string();
+        let tooltip = "FalseCtrlV — En espera".to_string();
         let tray_icon = TrayIconBuilder::new()
             .with_tooltip(&tooltip)
             .with_menu(Box::new(menu))

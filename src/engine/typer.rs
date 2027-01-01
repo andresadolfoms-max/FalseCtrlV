@@ -597,7 +597,7 @@ impl TyperController {
         (self.repaint)();
 
         let handle = thread::Builder::new()
-            .name("false-crtl-v-typer".to_string())
+            .name("false-ctrl-v-typer".to_string())
             .spawn(move || {
                 let mut rng = rand::rng();
                 let control = SessionControl {

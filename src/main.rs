@@ -10,6 +10,23 @@ use eframe::egui;
 use crate::ui::FalseCtrlVApp;
 use crate::ui::tray::{ICON_SIZE, generate_app_icon_rgba};
 
+#[cfg(target_os = "windows")]
+fn show_fatal_error_dialog(message: &str) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW};
+
+    let title: Vec<u16> = "FalseCtrlV — Error al iniciar\0".encode_utf16().collect();
+    let body: Vec<u16> = format!("{message}\0").encode_utf16().collect();
+    // SAFETY: Both pointers reference valid null-terminated UTF-16 buffers that outlive the call.
+    unsafe {
+        MessageBoxW(
+            std::ptr::null_mut(),
+            body.as_ptr(),
+            title.as_ptr(),
+            MB_OK | MB_ICONERROR,
+        );
+    }
+}
+
 fn main() -> eframe::Result {
     let icon = egui::IconData {
         rgba: generate_app_icon_rgba(),
@@ -26,9 +43,16 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
 
-    eframe::run_native(
+    let result = eframe::run_native(
         "FalseCtrlV",
         options,
         Box::new(|cc| Ok(Box::new(FalseCtrlVApp::new(cc)))),
-    )
+    );
+
+    #[cfg(target_os = "windows")]
+    if let Err(ref err) = result {
+        show_fatal_error_dialog(&format!("No se pudo abrir la interfaz gráfica:\n{err}"));
+    }
+
+    result
 }

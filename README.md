@@ -1,6 +1,12 @@
 # FalseCtrlV
 
-Aplicación de escritorio open-source escrita en **Rust** (`eframe`/`egui`) que simula escritura humana real a partir de un texto cargado manualmente en la propia aplicación. Está pensada para entornos donde `Ctrl+V` está deshabilitado o bloqueado.
+Aplicación de escritorio open-source con **interfaz gráfica nativa** escrita en **Rust** (`eframe`/`egui` + bandeja del sistema) que simula escritura humana real a partir de un texto cargado manualmente en la propia aplicación. Está pensada para entornos donde `Ctrl+V` está deshabilitado o bloqueado.
+
+## Descarga directa (sin comandos ni compilar)
+
+1. Entrá a la sección de [**Releases en GitHub**](https://github.com/andresadolfoms-max/FalseCtrlV/releases/latest).
+2. Descargá `FalseCtrlV-windows-x86_64.exe` (Windows) o `FalseCtrlV-linux-x86_64` (Linux).
+3. Hacé doble clic para abrir la interfaz gráfica (no requiere Rust, Node ni terminal).
 
 ## Características principales
 
